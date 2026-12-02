@@ -108,8 +108,10 @@ await runBars({
     // Buy toward target. Core names first, then larger needs; the buys in
     // one reply together spend at most the cash held when deciding, and a
     // buy never takes a position past 50% of equity.
+    const present = new Set(batch.bars.map((b) => b.symbol));
     const needs: { sym: string; need: bigint; core: bigint }[] = [];
     for (const sym of SYMBOLS) {
+      if (!present.has(sym)) continue;
       const pos = state.positions.get(sym);
       const cur = pos ? state.value(sym, pos.qty) : 0n;
       const want = wantOf(sym);
